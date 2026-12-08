@@ -1,11 +1,9 @@
 name: Update Glossary Data
 
 on:
-  # Hourly backup to the `backups` branch — no branch protection needed
   schedule:
     - cron: '0 * * * *'
 
-  # Manual trigger — also runs the publish job if PAT is configured
   workflow_dispatch:
     inputs:
       publish:
@@ -17,9 +15,6 @@ permissions:
   contents: read
 
 jobs:
-  # ── Hourly backup ────────────────────────────────────────────────────────────
-  # Pushes latest glossary JSON to the `backups` branch.
-  # This branch has no protection rules so GITHUB_TOKEN can push directly.
   backup:
     runs-on: linux-arm64
     permissions:
@@ -31,7 +26,6 @@ jobs:
         with:
           ref: backups
           token: ${{ secrets.GITHUB_TOKEN }}
-          # If the branch doesn't exist yet, create it from main
           fetch-depth: 0
 
       - name: Fetch glossary data from API
@@ -39,7 +33,6 @@ jobs:
           echo "Fetching from https://translate.monta.app/public/api/glossary"
           curl -f https://translate.monta.app/public/api/glossary -o glossary-data.json
 
-          # Pretty-print
           node -e "
             const fs = require('fs');
             const data = JSON.parse(fs.readFileSync('glossary-data.json', 'utf8'));
@@ -64,10 +57,6 @@ jobs:
             echo "✅ Snapshot saved: ${TIMESTAMP}"
           fi
 
-  # ── Publish to main + npm ────────────────────────────────────────────────────
-  # Bumps the package version, updates src/glossary-data.json on main, creates a
-  # GitHub release. Requires the GLOSSARY_PAT secret (a PAT with repo:write that
-  # is exempt from branch protection on main).
   publish:
     runs-on: linux-arm64
     if: github.event_name == 'workflow_dispatch' && inputs.publish == true
