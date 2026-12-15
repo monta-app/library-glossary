@@ -25,8 +25,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: backups
-          token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Fetch glossary data from API
         run: |
@@ -41,6 +41,8 @@ jobs:
           "
 
       - name: Commit and push to backups branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -53,6 +55,7 @@ jobs:
             TIMESTAMP=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
             TERMS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('glossary-data.json','utf8')).terms.length)")
             git commit -m "snapshot: ${TIMESTAMP} (${TERMS} terms)"
+            gh auth setup-git
             git push origin backups
             echo "✅ Snapshot saved: ${TIMESTAMP}"
           fi
@@ -66,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.GLOSSARY_PAT }}
+          persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -82,10 +85,10 @@ jobs:
         id: check_changes
         run: |
           if git diff --quiet src/glossary-data.json; then
-            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes."
           else
-            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git diff --stat src/glossary-data.json
           fi
 
@@ -103,12 +106,15 @@ jobs:
           git commit -m "Update glossary data from API"
           npm version patch -m "chore: update glossary data to v%s"
           NEW_VERSION=$(node -p "require('./package.json').version")
-          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
           echo "New version: $NEW_VERSION"
 
       - name: Push to main
         if: steps.check_changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GLOSSARY_PAT }}
         run: |
+          gh auth setup-git
           git push origin main
           git push origin --tags
 
@@ -116,8 +122,9 @@ jobs:
         if: steps.check_changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GLOSSARY_PAT }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           TERMS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/glossary-data.json','utf8')).terms.length)")
-          gh release create "v${{ steps.version.outputs.version }}" \
-            --title "v${{ steps.version.outputs.version }}" \
+          gh release create "v${VERSION}" \
+            --title "v${VERSION}" \
             --notes "Glossary data updated — ${TERMS} terms."

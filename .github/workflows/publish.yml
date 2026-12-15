@@ -24,6 +24,7 @@ jobs:
           node-version: '20'
           registry-url: 'https://npm.pkg.github.com'
           scope: '@monta-app'
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci
@@ -35,6 +36,6 @@ jobs:
         run: npm run build
 
       - name: Publish to GitHub Packages
-        run: npm publish
+        run: npm publish # zizmor: ignore[use-trusted-publishing] GitHub Packages has no trusted publishing
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
