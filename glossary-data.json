@@ -10064,6 +10064,74 @@
       "additionalDescriptions": []
     },
     {
+      "id": 351,
+      "term": "Get started",
+      "sense": "Hub page name",
+      "description": "Name of the Get started page in the Hub: the setup guide in the sidebar where operators set up their business and use cases step by step.",
+      "caseSensitive": true,
+      "translatable": true,
+      "forbidden": false,
+      "sourceWriting": false,
+      "tags": "product",
+      "pluralForm": null,
+      "usageRules": "Capital G, lower-case s when naming the page (\"Back to Get started\").",
+      "translationRules": "Use this translation only when \"Get started\" names the Hub page (menu item, \"Back to Get started\", \"Remove from Get started\", \"Get started shows what is next\"). When \"Get started\" is a call to action meaning \"start now\" (for example an email or onboarding button), translate it normally and do not use the page name. Keep the page name as written, with no added article.",
+      "translations": [
+        {
+          "languageCode": "en",
+          "translation": "Get started",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "en_US",
+          "translation": "Get started",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "da",
+          "translation": "Kom godt i gang",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "de",
+          "translation": "Erste Schritte",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "es",
+          "translation": "Primeros pasos",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr",
+          "translation": "Mise en route",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr_CA",
+          "translation": "Mise en route",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "it",
+          "translation": "Per iniziare",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "nl",
+          "translation": "Aan de slag",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "sv",
+          "translation": "Kom igång",
+          "grammarNotes": null
+        }
+      ],
+      "alternatives": [],
+      "additionalDescriptions": []
+    },
+    {
       "id": 264,
       "term": "grace period",
       "sense": null,
