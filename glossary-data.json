@@ -9272,6 +9272,74 @@
       "additionalDescriptions": []
     },
     {
+      "id": 352,
+      "term": "feature set",
+      "sense": null,
+      "description": "A named group of Hub features that is assigned to an account or a plan and decides which features its users can use.\n\nPlatform: Hub\nAudience: B2B",
+      "caseSensitive": false,
+      "translatable": true,
+      "forbidden": false,
+      "sourceWriting": false,
+      "tags": "product",
+      "pluralForm": "feature sets",
+      "usageRules": "Lower case except at the start of a sentence. Translate it; never leave \"feature set\" in English in translated text.",
+      "translationRules": null,
+      "translations": [
+        {
+          "languageCode": "en",
+          "translation": "feature set",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "en_US",
+          "translation": "feature set",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "da",
+          "translation": "funktionssæt",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "sv",
+          "translation": "funktionsuppsättning",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "de",
+          "translation": "Feature-Set",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "nl",
+          "translation": "functieset",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr",
+          "translation": "ensemble de fonctionnalités",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr_CA",
+          "translation": "ensemble de fonctionnalités",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "es",
+          "translation": "conjunto de funciones",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "it",
+          "translation": "set di funzionalità",
+          "grammarNotes": null
+        }
+      ],
+      "alternatives": [],
+      "additionalDescriptions": []
+    },
+    {
       "id": 115,
       "term": "fee",
       "sense": null,
