@@ -2535,94 +2535,6 @@
       "additionalDescriptions": []
     },
     {
-      "id": 253,
-      "term": "charge",
-      "sense": "noun",
-      "description": "The event or session during which an EV is connected to a charge point and receives electricity until completion.",
-      "caseSensitive": false,
-      "translatable": true,
-      "forbidden": false,
-      "sourceWriting": true,
-      "tags": "industry",
-      "pluralForm": "",
-      "usageRules": "Use \"charge\" to describe the session event, including \"charges\" and \"charge fee(s)\". Do not use \"charge\" on its own to mean a fee or payment. Never change \"charge fees\" to \"charging fees\".",
-      "translationRules": null,
-      "translations": [
-        {
-          "languageCode": "en",
-          "translation": "charge",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "da",
-          "translation": "opladning",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "sv",
-          "translation": "laddning",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "no",
-          "translation": "lading",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "es",
-          "translation": "carga",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "de",
-          "translation": "Ladevorgang",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "it",
-          "translation": "ricarica",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "fr",
-          "translation": "recharge",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "fr_CA",
-          "translation": "recharge",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "en_US",
-          "translation": "charge",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "ro",
-          "translation": "încărcare",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "fo",
-          "translation": "løðing",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "nl",
-          "translation": "lading",
-          "grammarNotes": null
-        },
-        {
-          "languageCode": "is",
-          "translation": "hleðsla",
-          "grammarNotes": "F | acc sg: hleðslu | nom pl: hleðslur"
-        }
-      ],
-      "alternatives": [],
-      "additionalDescriptions": []
-    },
-    {
       "id": 254,
       "term": "Charge",
       "sense": "app name",
@@ -2705,6 +2617,94 @@
           "languageCode": "sv",
           "translation": "Charge",
           "grammarNotes": null
+        }
+      ],
+      "alternatives": [],
+      "additionalDescriptions": []
+    },
+    {
+      "id": 253,
+      "term": "charge",
+      "sense": "noun",
+      "description": "The event or session during which an EV is connected to a charge point and receives electricity until completion.",
+      "caseSensitive": false,
+      "translatable": true,
+      "forbidden": false,
+      "sourceWriting": true,
+      "tags": "industry",
+      "pluralForm": "",
+      "usageRules": "Use \"charge\" to describe the session event, including \"charges\" and \"charge fee(s)\". Do not use \"charge\" on its own to mean a fee or payment. Never change \"charge fees\" to \"charging fees\".",
+      "translationRules": null,
+      "translations": [
+        {
+          "languageCode": "en",
+          "translation": "charge",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "da",
+          "translation": "opladning",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "sv",
+          "translation": "laddning",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "no",
+          "translation": "lading",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "es",
+          "translation": "carga",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "de",
+          "translation": "Ladevorgang",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "it",
+          "translation": "ricarica",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr",
+          "translation": "recharge",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fr_CA",
+          "translation": "recharge",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "en_US",
+          "translation": "charge",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "ro",
+          "translation": "încărcare",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "fo",
+          "translation": "løðing",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "nl",
+          "translation": "lading",
+          "grammarNotes": null
+        },
+        {
+          "languageCode": "is",
+          "translation": "hleðsla",
+          "grammarNotes": "F | acc sg: hleðslu | nom pl: hleðslur"
         }
       ],
       "alternatives": [],
