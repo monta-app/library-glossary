@@ -88,6 +88,13 @@ describe('Glossary', () => {
       expect(languages.length).toBeGreaterThan(0);
       expect(languages).toContain('en');
     });
+
+    it('should list languages in code-unit order', () => {
+      const languages = glossary.getLanguages();
+      for (let i = 1; i < languages.length; i++) {
+        expect(languages[i - 1] < languages[i]).toBe(true);
+      }
+    });
   });
 
   describe('normalizeText', () => {
