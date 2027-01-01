@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "jest",
+    "test": "tsc -p tsconfig.test.json && jest",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -34,10 +34,11 @@
   ],
   "dependencies": {},
   "devDependencies": {
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.0.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
     "typescript": "^7.0.0"
   },
   "overrides": {
