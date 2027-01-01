@@ -37,12 +37,12 @@
     "@swc/core": "^1.16.32",
     "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
-    "@types/node": "^20.0.0",
+    "@types/node": "^26.0.0",
     "jest": "^30.5.2",
     "typescript": "^7.0.0"
   },
   "overrides": {
-    "glob": "15.0.9",
-    "minimatch": "11.0.19"
+    "glob": "15.0.20",
+    "minimatch": "11.0.33"
   }
 }

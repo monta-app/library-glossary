@@ -1,4 +1,5 @@
 import glossaryData from './glossary-data.json';
+import { compareCodeUnits } from './compare';
 
 /**
  * Represents a glossary term with all its metadata.
@@ -158,7 +159,7 @@ export class Glossary {
     for (const term of Glossary.cachedTerms!) {
       Object.keys(term.translations).forEach(lang => languages.add(lang));
     }
-    return Array.from(languages).sort();
+    return Array.from(languages).sort(compareCodeUnits);
   }
 
   /**
